@@ -25,7 +25,7 @@ public sealed class LocalizationTests
 	[Test]
 	public void The_catalog_is_scoped_to_the_plugin_id()
 	{
-		Assert.That(Strings.LocalizationCatalog.Scope, Is.EqualTo("plugin:com.molicherry.feishin"));
+		Assert.That(Strings.LocalizationCatalog.Scope, Is.EqualTo("plugin:com.molicherry.feishin-support"));
 	}
 
 	[Test]
@@ -35,3 +35,4 @@ public sealed class LocalizationTests
 		Assert.That(Strings.LocalizationCatalog.Cultures, Does.Contain("en"));
 	}
 }
+

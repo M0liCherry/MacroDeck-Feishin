@@ -1,7 +1,7 @@
 ﻿{
   "$schema": "https://schemas.macro-deck.app/plugin-manifest-v1.schema.json",
   "manifestVersion": 1,
-  "id": "com.molicherry.feishin",
+  "id": "com.molicherry.feishin-support",
   "name": "Feishin",
   "version": "1.0.0",
   "description": "Control Feishin from Macro Deck: transport, now playing, volume slider, and synced lyrics.",
@@ -27,4 +27,5 @@
     "net:outbound"
   ]
 }
+
 
