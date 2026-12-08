@@ -1,0 +1,30 @@
+﻿{
+  "$schema": "https://schemas.macro-deck.app/plugin-manifest-v1.schema.json",
+  "manifestVersion": 1,
+  "id": "com.molicherry.feishin",
+  "name": "Feishin",
+  "version": "1.0.0",
+  "description": "Control Feishin from Macro Deck: transport, now playing, volume slider, and synced lyrics.",
+  "icon": "Assets/icon.png",
+  "entrypoints": {
+    "win-x64": {
+      "executable": "runtimes/win-x64/Feishin.dll",
+      "runtime": {
+        "kind": "FrameworkDependent",
+        "dotnetVersion": "10.0"
+      }
+    }
+  },
+  "publisher": {
+    "name": "Molicherry"
+  },
+  "license": "MIT",
+  "repository": "https://github.com/M0liCherry/MacroDeck-Feishin",
+  "compatibility": {
+    "macroDeck": ">=3.0.0-0"
+  },
+  "permissions": [
+    "net:outbound"
+  ]
+}
+
