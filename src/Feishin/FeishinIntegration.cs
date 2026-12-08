@@ -21,7 +21,7 @@ namespace Feishin;
 /// actions), publishes synced lyric lines as variables, and provides a volume slider widget.
 /// </summary>
 public sealed class FeishinIntegration : IPluginIntegration, IMusicPlayerProvider, IVariableProvider,
-	IWidgetTypeProvider, IUiProvider, IConfigFlowProvider
+	IWidgetTypeProvider, IUiProvider, IConfigFlowProvider, IAsyncDisposable
 {
 	private const string InstanceId = "feishin";
 	private const string LyricsTypeLocalId = "lyrics";
@@ -84,6 +84,12 @@ public sealed class FeishinIntegration : IPluginIntegration, IMusicPlayerProvide
 		await _client.DisposeAsync();
 	}
 
+	public async ValueTask DisposeAsync()
+	{
+		_client.Stop();
+		await _client.DisposeAsync();
+	}
+
 	// ---- music player provider ---------------------------------------------------------------
 
 	public IReadOnlyList<MusicPlayerInstance> GetInstances() =>
@@ -93,7 +99,7 @@ public sealed class FeishinIntegration : IPluginIntegration, IMusicPlayerProvide
 
 	public IMusicPlayer? GetPlayer(string instanceId) => ResolvePlayer(instanceId);
 
-	private IMusicPlayer? ResolvePlayer(string instanceId) =>
+	private IMusicPlayer? ResolvePlayer(string? instanceId) =>
 		string.Equals(instanceId, InstanceId, StringComparison.Ordinal) ? _player : null;
 
 	// ---- variables ---------------------------------------------------------------------------

@@ -702,6 +702,8 @@ internal sealed class FeishinClient : IAsyncDisposable
 		return lines;
 	}
 
+	private static readonly string[] RequiredAuthKeys = ["u", "s", "t", "p"];
+
 	private static (string Base, string Query)? ParseSubsonic(string? imageUrl)
 	{
 		if (string.IsNullOrEmpty(imageUrl) || !Uri.TryCreate(imageUrl, UriKind.Absolute, out var uri))
@@ -724,7 +726,7 @@ internal sealed class FeishinClient : IAsyncDisposable
 			return null;
 		}
 
-		var kept = new[] { "u", "s", "t", "p" }
+		var kept = RequiredAuthKeys
 			.Where(values.ContainsKey)
 			.Select(key => $"{key}={values[key]}");
 

@@ -14,7 +14,7 @@ internal sealed class FeishinConfigFlow(FeishinOptions current) : IConfigFlow
     public Task<ConfigFlowResult> SubmitAsync(string stepId, IReadOnlyDictionary<string, object?> input, IConfigFlowContext context, CancellationToken cancellationToken)
     {
         var host = GetString(input, "host", current.Host);
-        var portStr = GetString(input, "port", current.Port.ToString());
+        var portStr = GetString(input, "port", current.Port.ToString(System.Globalization.CultureInfo.InvariantCulture));
         var username = GetString(input, "username", current.Username);
         var password = GetString(input, "password", current.Password);
 
@@ -29,7 +29,7 @@ internal sealed class FeishinConfigFlow(FeishinOptions current) : IConfigFlow
         return Task.FromResult(ConfigFlowResult.Complete("Feishin", new Dictionary<string, ConfigFlowValue>
         {
             ["host"] = ConfigFlowValue.Plain(host.Trim()),
-            ["port"] = ConfigFlowValue.Plain(port.ToString()),
+            ["port"] = ConfigFlowValue.Plain(port.ToString(System.Globalization.CultureInfo.InvariantCulture)),
             ["username"] = ConfigFlowValue.Plain(username.Trim()),
             ["password"] = ConfigFlowValue.Secret(password ?? "")
         }));
@@ -45,7 +45,7 @@ internal sealed class FeishinConfigFlow(FeishinOptions current) : IConfigFlow
             Fields =
             [
                 ActionParameter.Text("host", LocalizedText.FromLiteral("Host"), LocalizedText.FromLiteral("Feishin PC IP/hostname (use 127.0.0.1 if Macro Deck runs on the same PC)."), defaultValue: host ?? current.Host, required: true),
-                ActionParameter.Text("port", LocalizedText.FromLiteral("Port"), LocalizedText.FromLiteral("Feishin remote-control port (default 4333)."), defaultValue: port ?? current.Port.ToString(), required: true),
+                ActionParameter.Text("port", LocalizedText.FromLiteral("Port"), LocalizedText.FromLiteral("Feishin remote-control port (default 4333)."), defaultValue: port ?? current.Port.ToString(System.Globalization.CultureInfo.InvariantCulture), required: true),
                 ActionParameter.Text("username", LocalizedText.FromLiteral("Username"), LocalizedText.FromLiteral("Feishin remote-control username."), defaultValue: username ?? current.Username, required: true),
                 ActionParameter.Text("password", LocalizedText.FromLiteral("Password"), LocalizedText.FromLiteral("Feishin remote-control password."), defaultValue: current.Password, required: false)
             ]
