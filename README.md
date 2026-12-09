@@ -31,8 +31,13 @@ Control [Feishin](https://github.com/jeffvli/feishin) from Macro Deck.
 
 ## Notes
 
-- This plugin connects to Feishin's local remote-control WebSocket server.
-- Cover art/lyrics depend on the metadata Feishin provides for the current track.
+- This plugin connects to Feishin's local remote-control WebSocket server for playback state and
+  control.
+- **Lyrics and cover art are not fetched over that WebSocket.** Feishin exposes the URLs for them, and
+  the plugin loads them directly from the media server running behind Feishin (for example Navidrome or
+  any other Subsonic-compatible server), using the URL Feishin provides for the current track. Those
+  requests therefore reach your media server directly and carry the media server's own access
+  parameters; they are separate from the Feishin WebSocket connection.
 - Default connection is `127.0.0.1:4333` with username `feishin` (configure your own password).
 
 ## Build

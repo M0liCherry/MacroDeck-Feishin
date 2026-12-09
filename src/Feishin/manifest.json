@@ -25,7 +25,12 @@
   },
   "permissions": [
     "net:outbound"
-  ]
+  ],
+  "ai": {
+    "interaction": false,
+    "generatedContent": false,
+    "generatedAssets": false
+  }
 }
 
 

@@ -217,7 +217,7 @@ internal sealed class FeishinClient : IAsyncDisposable
 			using var response = await _http.GetAsync(fetchUrl, ct);
 			if (!response.IsSuccessStatusCode)
 			{
-				_logger.Warning("Artwork fetch failed {Status} for {Url}", (int)response.StatusCode, fetchUrl);
+				_logger.Warning("Artwork fetch failed {Status} for {Url}", (int)response.StatusCode, RedactUrl(fetchUrl));
 				return null;
 			}
 
@@ -230,6 +230,18 @@ internal sealed class FeishinClient : IAsyncDisposable
 			_logger.Warning(exception, "Could not fetch cover art for {ArtworkId}.", artworkId);
 			return null;
 		}
+	}
+
+	// Subsonic/Navidrome URLs carry credentials in the query string (u/t/s/p). Logs are shared
+	// when asking for support, so never log the query: keep only scheme, host and path.
+	private static string RedactUrl(string? url)
+	{
+		if (string.IsNullOrEmpty(url) || !Uri.TryCreate(url, UriKind.Absolute, out var uri))
+		{
+			return "<invalid url>";
+		}
+
+		return uri.GetLeftPart(UriPartial.Path);
 	}
 
 	private static string WithBiggerSize(string url)
@@ -632,7 +644,7 @@ internal sealed class FeishinClient : IAsyncDisposable
 
 			var url = $"{parts.Base}/rest/getLyricsBySongId.view?id={Uri.EscapeDataString(songId)}" +
 				$"&{parts.Query}&f=json&v=1.16.1&c=Feishin";
-			_logger.Information("Fetching synced lyrics for {SongId} from {Url}.", songId, url);
+			_logger.Information("Fetching synced lyrics for {SongId} from {Url}.", songId, RedactUrl(url));
 			var json = await _http.GetStringAsync(url);
 			var lines = ParseLyrics(json);
 			_logger.Information("Parsed {Count} synced lyric line(s) for {SongId}.", lines.Count, songId);
