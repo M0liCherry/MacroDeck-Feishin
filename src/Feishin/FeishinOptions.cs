@@ -13,6 +13,11 @@ internal sealed record FeishinOptions(string Host, int Port, string Username, st
 	public string BasicAuth =>
 		Convert.ToBase64String(System.Text.Encoding.UTF8.GetBytes($"{Username}:{Password}"));
 
+	// Records format every property in ToString(); a password must never reach a log or an
+	// exception message, so mask it here rather than relying on nobody logging this object.
+	public override string ToString() =>
+		$"FeishinOptions {{ Host = {Host}, Port = {Port}, Username = {Username}, Password = {(string.IsNullOrEmpty(Password) ? "<empty>" : "<set>")} }}";
+
 	public static async Task<FeishinOptions> LoadAsync(MacroDeck.Sdk.ConfigFlow.IIntegrationConfig config, CancellationToken ct)
 	{
 		// Prefer saved plugin config (set in Macro Deck UI). Fall back to env vars / defaults.

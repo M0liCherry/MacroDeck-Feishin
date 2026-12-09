@@ -63,7 +63,7 @@ internal sealed class FeishinClient : IAsyncDisposable
 			lock (_gate)
 			{
 				return new FeishinSnapshot(
-					_connected, _playback, _track, _artist, _album, _songId, _imageUrl,
+					_connected, _playback, _track, _artist, _album, _songId,
 					_positionSeconds, _durationSeconds, _volume, _shuffle, _repeat,
 					_lyricPrevious, _lyricCurrent, _lyricNext);
 			}
@@ -227,7 +227,8 @@ internal sealed class FeishinClient : IAsyncDisposable
 		}
 		catch (Exception exception) when (exception is HttpRequestException or TaskCanceledException)
 		{
-			_logger.Warning(exception, "Could not fetch cover art for {ArtworkId}.", artworkId);
+			_logger.Warning("Could not fetch cover art for {ArtworkId}: {ErrorType}: {Error}",
+				artworkId, exception.GetType().Name, Scrub(exception.Message));
 			return null;
 		}
 	}
@@ -242,6 +243,21 @@ internal sealed class FeishinClient : IAsyncDisposable
 		}
 
 		return uri.GetLeftPart(UriPartial.Path);
+	}
+
+	// Exception messages can embed the request URI (and therefore the Subsonic auth params), so
+	// anything logged from a fetch failure goes through here first.
+	private static string Scrub(string? text)
+	{
+		if (string.IsNullOrEmpty(text))
+		{
+			return string.Empty;
+		}
+
+		return System.Text.RegularExpressions.Regex.Replace(
+			text,
+			@"[a-z][a-z0-9+.-]*://[^\s""'<>]+",
+			match => RedactUrl(match.Value));
 	}
 
 	private static string WithBiggerSize(string url)
@@ -670,7 +686,8 @@ internal sealed class FeishinClient : IAsyncDisposable
 		}
 		catch (Exception exception)
 		{
-			_logger.Warning(exception, "Could not load synced lyrics for {SongId}.", songId);
+			_logger.Warning("Could not load synced lyrics for {SongId}: {ErrorType}: {Error}",
+				songId, exception.GetType().Name, Scrub(exception.Message));
 		}
 	}
 

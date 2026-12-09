@@ -10,7 +10,6 @@ internal readonly record struct FeishinSnapshot(
 	string Artist,
 	string Album,
 	string SongId,
-	string CoverUrl,
 	double PositionSeconds,
 	double DurationSeconds,
 	int Volume,
@@ -21,5 +20,5 @@ internal readonly record struct FeishinSnapshot(
 	string LyricNext)
 {
 	public static FeishinSnapshot Empty { get; } = new(
-		false, PlaybackState.Stopped, "", "", "", "", "", 0, 0, 50, false, RepeatMode.Off, "", "", "");
+		false, PlaybackState.Stopped, "", "", "", "", 0, 0, 50, false, RepeatMode.Off, "", "", "");
 }

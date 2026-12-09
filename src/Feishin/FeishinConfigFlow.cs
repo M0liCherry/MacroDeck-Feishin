@@ -47,7 +47,7 @@ internal sealed class FeishinConfigFlow(FeishinOptions current) : IConfigFlow
                 ActionParameter.Text("host", LocalizedText.FromLiteral("Host"), LocalizedText.FromLiteral("Feishin PC IP/hostname (use 127.0.0.1 if Macro Deck runs on the same PC)."), defaultValue: host ?? current.Host, required: true),
                 ActionParameter.Text("port", LocalizedText.FromLiteral("Port"), LocalizedText.FromLiteral("Feishin remote-control port (default 4333)."), defaultValue: port ?? current.Port.ToString(System.Globalization.CultureInfo.InvariantCulture), required: true),
                 ActionParameter.Text("username", LocalizedText.FromLiteral("Username"), LocalizedText.FromLiteral("Feishin remote-control username."), defaultValue: username ?? current.Username, required: true),
-                ActionParameter.Text("password", LocalizedText.FromLiteral("Password"), LocalizedText.FromLiteral("Feishin remote-control password."), defaultValue: current.Password, required: false)
+                ActionParameter.Password("password", LocalizedText.FromLiteral("Password"), LocalizedText.FromLiteral("Feishin remote-control password (leave blank to keep the saved one)."), required: false)
             ]
         };
     }
