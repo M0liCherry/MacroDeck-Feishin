@@ -46,6 +46,10 @@ Control [Feishin](https://github.com/jeffvli/feishin) from Macro Deck.
 dotnet build src/Feishin/Feishin.csproj -c Release
 ```
 
+## Disclosure
+
+Developed with AI coding assistance; reviewed and tested before release.
+
 ## License
 
 MIT
